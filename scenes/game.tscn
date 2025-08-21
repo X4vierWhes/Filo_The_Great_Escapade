@@ -9,6 +9,7 @@ playlist = NodePath("playlist")
 transition_screen = NodePath("TransitionComponent")
 
 [node name="playlist" type="AudioStreamPlayer" parent="."]
+bus = &"soundtrack"
 
 [node name="TransitionComponent" parent="." instance=ExtResource("2_yqjtg")]
 

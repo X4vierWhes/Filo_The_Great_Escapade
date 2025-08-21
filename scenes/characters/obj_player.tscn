@@ -1,4 +1,4 @@
-[gd_scene load_steps=29 format=3 uid="uid://bwkiyfr51gug5"]
+[gd_scene load_steps=31 format=3 uid="uid://bwkiyfr51gug5"]
 
 [ext_resource type="Script" uid="uid://yx7580aq2bxa" path="res://scripts/characters/obj_player.gd" id="1_al7wv"]
 [ext_resource type="Texture2D" uid="uid://cfoubkbu2nhnw" path="res://resources/capybara/Player.png" id="1_lkki5"]
@@ -12,6 +12,7 @@
 [ext_resource type="AudioStream" uid="uid://dd8060rfq6d5" path="res://resources/audios/sfx/filo/filo_attack_2.wav" id="7_1dhwp"]
 [ext_resource type="AudioStream" uid="uid://bjhl0geisqji0" path="res://resources/audios/sfx/filo/filo_attack_3.wav" id="8_eoitd"]
 [ext_resource type="Script" uid="uid://cr6afbw1gm67n" path="res://scripts/components/double_jump_component.gd" id="11_2mi5l"]
+[ext_resource type="Texture2D" uid="uid://dqb2a71cpyxyx" path="res://resources/Wall.png" id="13_1dhwp"]
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_5orif"]
 playback_mode = 1
@@ -125,6 +126,24 @@ size = Vector2(20, 21.3333)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_k76db"]
 size = Vector2(30.6667, 19.3333)
 
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_eoitd"]
+particle_flag_rotate_y = true
+particle_flag_disable_z = true
+emission_shape = 1
+emission_sphere_radius = 30.82
+angle_min = -138.5
+angle_max = 208.0
+angular_velocity_min = -64.0
+angular_velocity_max = 160.0
+gravity = Vector3(0, 0, 0)
+linear_accel_min = -100.0
+linear_accel_max = 100.0
+radial_accel_min = -37.78
+radial_accel_max = -4.44
+tangential_accel_min = -2.23517e-06
+tangential_accel_max = -2.23517e-06
+scale_min = 0.2
+
 [node name="objPlayer" type="CharacterBody2D"]
 scale = Vector2(1.5, 1.5)
 script = ExtResource("1_al7wv")
@@ -186,6 +205,18 @@ script = ExtResource("11_2mi5l")
 [node name="attackComponent" type="Node2D" parent="." node_paths=PackedStringArray("attack_area")]
 script = ExtResource("5_jjvmg")
 attack_area = NodePath("../attackArea")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="."]
+modulate = Color(0.620491, 0.852145, 1, 1)
+position = Vector2(0.666667, 27.3333)
+scale = Vector2(0.005, 0.005)
+emitting = false
+amount = 60
+texture = ExtResource("13_1dhwp")
+lifetime = 3.0
+speed_scale = 3.22
+randomness = 1.0
+process_material = SubResource("ParticleProcessMaterial_eoitd")
 
 [connection signal="animation_finished" from="animPlayer" to="." method="_on_anim_player_animation_finished"]
 [connection signal="animation_finished" from="animPlayer" to="attackComponent" method="_on_anim_player_animation_finished"]

@@ -68,9 +68,7 @@ func _spawn_enemy_with_random_delay() -> void:
 	spawner_timer.start(random_time)
 
 func _on_player_death() -> void:
-	set_NextScreen("game_over_screen")
-	emit_signal("close_screen")
+	emit_signal("close_screen", "game_over_screen")
 
 func _on_wolf_death() -> void:
-	set_NextScreen("win_screen")
-	emit_signal("close_screen")
+	emit_signal("close_screen", "win_screen")

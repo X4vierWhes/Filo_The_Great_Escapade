@@ -6,7 +6,9 @@
 
 [node name="tutorial_screen" type="Node2D"]
 script = ExtResource("1_e3hc4")
-next_screen = "game_screen"
+screens = Dictionary[StringName, String]({
+&"confirm": "game_screen"
+})
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 

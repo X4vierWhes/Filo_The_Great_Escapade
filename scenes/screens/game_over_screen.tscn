@@ -7,7 +7,10 @@
 [node name="game_over_screen" type="Node2D"]
 script = ExtResource("1_qbcbk")
 screen_audio = "Game_Over_Music"
-next_screen = "init_menu"
+screens = Dictionary[StringName, String]({
+&"confirm": "game_screen",
+&"menu": "init_menu"
+})
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 

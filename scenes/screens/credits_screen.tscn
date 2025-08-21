@@ -1,0 +1,231 @@
+[gd_scene load_steps=9 format=3 uid="uid://b52cmjbmsg0ml"]
+
+[ext_resource type="Script" uid="uid://d1q2imntgslsw" path="res://scripts/screens/screen_interface.gd" id="1_cy3sl"]
+[ext_resource type="Texture2D" uid="uid://cy6osj57qdeop" path="res://resources/screens/Background.png" id="2_g42y5"]
+[ext_resource type="FontFile" uid="uid://be7xknjupmbh4" path="res://resources/font/Minecraft.ttf" id="3_bi78b"]
+[ext_resource type="Script" uid="uid://61suuktg32uu" path="res://scenes/screens/configs.gd" id="4_3383i"]
+[ext_resource type="Texture2D" uid="uid://drspv44pdulbm" path="res://resources/credits/profilepic.jpg" id="4_awf3s"]
+[ext_resource type="Texture2D" uid="uid://klwcdgtd6gww" path="res://resources/credits/111021322.jpeg" id="5_3383i"]
+[ext_resource type="Texture2D" uid="uid://cuajkc0gfy7j" path="res://resources/credits/88327585.jpeg" id="6_a8o6n"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qg2dk"]
+corner_radius_top_left = 100
+corner_radius_top_right = 100
+corner_radius_bottom_right = 100
+corner_radius_bottom_left = 100
+
+[node name="CreditsScreen" type="Node2D"]
+script = ExtResource("1_cy3sl")
+screens = Dictionary[StringName, String]({
+&"confirm": "init_menu",
+&"menu": "init_menu"
+})
+metadata/_custom_type_script = "uid://d1q2imntgslsw"
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="background" type="TextureRect" parent="CanvasLayer"]
+self_modulate = Color(0.12435, 0.0735049, 0.159178, 1)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_g42y5")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HSeparator" type="HSeparator" parent="CanvasLayer/VBoxContainer"]
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Label" type="Label" parent="CanvasLayer/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("3_bi78b")
+theme_override_font_sizes/font_size = 28
+text = "CREDITOS"
+
+[node name="HSeparator2" type="HSeparator" parent="CanvasLayer/VBoxContainer"]
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Configs" type="VBoxContainer" parent="CanvasLayer/VBoxContainer"]
+layout_mode = 2
+script = ExtResource("4_3383i")
+
+[node name="Label" type="Label" parent="CanvasLayer/VBoxContainer/Configs"]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Volume geral"
+
+[node name="geral" type="HSlider" parent="CanvasLayer/VBoxContainer/Configs"]
+layout_mode = 2
+size_flags_vertical = 4
+max_value = 1.0
+step = 0.001
+value = 1.0
+tick_count = 100
+
+[node name="Label2" type="Label" parent="CanvasLayer/VBoxContainer/Configs"]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "música"
+
+[node name="st" type="HSlider" parent="CanvasLayer/VBoxContainer/Configs"]
+layout_mode = 2
+size_flags_vertical = 4
+max_value = 1.0
+step = 0.001
+value = 1.0
+tick_count = 100
+
+[node name="Label3" type="Label" parent="CanvasLayer/VBoxContainer/Configs"]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "efeitos sonoros"
+
+[node name="sfx" type="HSlider" parent="CanvasLayer/VBoxContainer/Configs"]
+layout_mode = 2
+size_flags_vertical = 4
+max_value = 1.0
+step = 0.001
+value = 1.0
+tick_count = 100
+
+[node name="HSeparator3" type="HSeparator" parent="CanvasLayer/VBoxContainer"]
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Pessoas" type="HBoxContainer" parent="CanvasLayer/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 3
+
+[node name="Galdino" type="VBoxContainer" parent="CanvasLayer/VBoxContainer/Pessoas"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="PanelContainer3" type="PanelContainer" parent="CanvasLayer/VBoxContainer/Pessoas/Galdino"]
+clip_children = 2
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_qg2dk")
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/VBoxContainer/Pessoas/Galdino/PanelContainer3"]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_vertical = 3
+texture = ExtResource("4_awf3s")
+expand_mode = 5
+stretch_mode = 6
+
+[node name="Label" type="Label" parent="CanvasLayer/VBoxContainer/Pessoas/Galdino"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_bi78b")
+theme_override_font_sizes/font_size = 16
+text = "GALDINO"
+horizontal_alignment = 1
+
+[node name="LinkButton" type="LinkButton" parent="CanvasLayer/VBoxContainer/Pessoas/Galdino"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("3_bi78b")
+theme_override_font_sizes/font_size = 12
+text = "GITHUB"
+underline = 1
+uri = "https://github.com/G4ldin0"
+
+[node name="VSeparator" type="VSeparator" parent="CanvasLayer/VBoxContainer/Pessoas"]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+
+[node name="Uesle" type="VBoxContainer" parent="CanvasLayer/VBoxContainer/Pessoas"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="PanelContainer2" type="PanelContainer" parent="CanvasLayer/VBoxContainer/Pessoas/Uesle"]
+clip_children = 2
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_qg2dk")
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/VBoxContainer/Pessoas/Uesle/PanelContainer2"]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_vertical = 3
+texture = ExtResource("5_3383i")
+expand_mode = 4
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="CanvasLayer/VBoxContainer/Pessoas/Uesle"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_bi78b")
+theme_override_font_sizes/font_size = 16
+text = "UESLEI"
+horizontal_alignment = 1
+
+[node name="LinkButton" type="LinkButton" parent="CanvasLayer/VBoxContainer/Pessoas/Uesle"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("3_bi78b")
+theme_override_font_sizes/font_size = 12
+text = "GITHUB"
+underline = 1
+uri = "github.com/X4vierWhes"
+
+[node name="VSeparator2" type="VSeparator" parent="CanvasLayer/VBoxContainer/Pessoas"]
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+
+[node name="Vinicius" type="VBoxContainer" parent="CanvasLayer/VBoxContainer/Pessoas"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="PanelContainer" type="PanelContainer" parent="CanvasLayer/VBoxContainer/Pessoas/Vinicius"]
+clip_children = 2
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_qg2dk")
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/VBoxContainer/Pessoas/Vinicius/PanelContainer"]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_vertical = 3
+texture = ExtResource("6_a8o6n")
+expand_mode = 4
+stretch_mode = 4
+
+[node name="Label" type="Label" parent="CanvasLayer/VBoxContainer/Pessoas/Vinicius"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_bi78b")
+theme_override_font_sizes/font_size = 16
+text = "VINICIUS"
+horizontal_alignment = 1
+
+[node name="LinkButton" type="LinkButton" parent="CanvasLayer/VBoxContainer/Pessoas/Vinicius"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("3_bi78b")
+theme_override_font_sizes/font_size = 12
+text = "GITHUB"
+underline = 1
+uri = "https://github.com/G4ldin0"
+
+[node name="Label3" type="Label" parent="CanvasLayer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 6
+theme_override_fonts/font = ExtResource("3_bi78b")
+theme_override_font_sizes/font_size = 16
+text = "Pressione [Enter] para voltar"
+horizontal_alignment = 1
+
+[connection signal="value_changed" from="CanvasLayer/VBoxContainer/Configs/geral" to="CanvasLayer/VBoxContainer/Configs" method="_volume_change" binds= [0]]
+[connection signal="value_changed" from="CanvasLayer/VBoxContainer/Configs/st" to="CanvasLayer/VBoxContainer/Configs" method="_volume_change" binds= [1]]
+[connection signal="value_changed" from="CanvasLayer/VBoxContainer/Configs/sfx" to="CanvasLayer/VBoxContainer/Configs" method="_volume_change" binds= [2]]

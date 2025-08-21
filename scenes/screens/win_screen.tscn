@@ -46,7 +46,9 @@ _data = {
 [node name="win_screen" type="Node2D"]
 script = ExtResource("1_xjpxm")
 screen_audio = "Win_Music"
-next_screen = "init_menu"
+screens = Dictionary[StringName, String]({
+&"confirm": "init_menu"
+})
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 

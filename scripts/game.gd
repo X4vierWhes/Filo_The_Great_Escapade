@@ -31,19 +31,21 @@ func play_track(current_screen: ScreenInterface) -> void:
 		else:
 			return
 
-func change_screen() -> void:
-	print("clicado")
-	var nextScreen: String = current_screen.get_NextScreen()
-	if nextScreen != "null":
-		transition_screen.play_anim("fade_in")
-		await transition_screen.animation_end
-		
-		remove_child(current_screen)
-		current_screen.queue_free()
-		current_screen = load(nextScreen).instantiate()
-		load_screen(current_screen)
-		
-		transition_screen.play_anim("fade_out")
+func change_screen(screen:StringName) -> void:
+	if screen == null or !screen:
+		return
+	
+	var nextScreen:String = "res://scenes/screens/" + screen + ".tscn"
+	
+	transition_screen.play_anim("fade_in")
+	await transition_screen.animation_end
+	
+	remove_child(current_screen)
+	current_screen.queue_free()
+	current_screen = load(nextScreen).instantiate()
+	load_screen(current_screen)
+	
+	transition_screen.play_anim("fade_out")
 
 
 func _on_playlist_finished() -> void:
